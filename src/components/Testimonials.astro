@@ -1,0 +1,199 @@
+---
+import type { Testimonial } from '../types/content';
+
+interface Props {
+  testimonials: Testimonial[];
+}
+
+const { testimonials } = Astro.props;
+---
+
+<section id="testimonials" class="section testimonials">
+  <div class="container">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-subtitle">
+      Trusted by thousands of satisfied customers across India
+    </p>
+    
+    <div class="testimonials-grid">
+      {testimonials.map((testimonial, index) => (
+        <article class="testimonial-card" style={`animation-delay: ${index * 0.15}s`}>
+          <div class="quote-icon">"</div>
+          
+          <div class="rating">
+            {Array.from({ length: testimonial.rating }).map(() => (
+              <span class="star">★</span>
+            ))}
+          </div>
+          
+          <p class="testimonial-quote">{testimonial.quote}</p>
+          
+          <div class="testimonial-author">
+            {testimonial.photo && (
+              <img 
+                src={testimonial.photo} 
+                alt={testimonial.name}
+                class="author-photo"
+                loading="lazy"
+              />
+            )}
+            <div class="author-info">
+              <h4 class="author-name">{testimonial.name}</h4>
+              <p class="author-role">{testimonial.role}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    background: white;
+  }
+  
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--color-secondary);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+  
+  .section-subtitle {
+    text-align: center;
+    color: #6B7280;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+  }
+  
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+  
+  .testimonial-card {
+    background: linear-gradient(135deg, rgba(107, 33, 168, 0.02) 0%, rgba(212, 175, 55, 0.02) 100%);
+    padding: 2.5rem;
+    border-radius: 24px;
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.08),
+      0 0 0 1px rgba(107, 33, 168, 0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    animation: fadeInUp 0.6s ease-out both;
+  }
+  
+  .testimonial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+      0 20px 40px rgba(0, 0, 0, 0.12),
+      0 0 0 1px rgba(107, 33, 168, 0.1);
+  }
+  
+  .quote-icon {
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--color-secondary);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+    position: absolute;
+    top: 1rem;
+    left: 1.5rem;
+  }
+  
+  .rating {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 10;
+  }
+  
+  .star {
+    color: var(--color-secondary);
+    font-size: 1.25rem;
+  }
+  
+  .testimonial-quote {
+    color: var(--color-dark);
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 10;
+    font-style: italic;
+  }
+  
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(107, 33, 168, 0.1);
+  }
+  
+  .author-photo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-secondary);
+  }
+  
+  .author-info {
+    flex: 1;
+  }
+  
+  .author-name {
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  
+  .author-role {
+    color: #6B7280;
+    font-size: 0.9rem;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .testimonial-card {
+      padding: 2rem;
+    }
+    
+    .quote-icon {
+      font-size: 4rem;
+    }
+  }
+</style>

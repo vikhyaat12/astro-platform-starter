@@ -1,0 +1,198 @@
+---
+import { marked } from 'marked';
+import type { FAQ } from '../types/content';
+
+interface Props {
+  faqs: FAQ[];
+}
+
+const { faqs } = Astro.props;
+---
+
+<section id="faq" class="section faq">
+  <div class="container">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-subtitle">
+      Find answers to common questions about our products and services
+    </p>
+    
+    <div class="faq-list">
+      {faqs.map((faq, index) => {
+        const answerHtml = marked(faq.answer);
+        return (
+          <details class="faq-item" data-index={index}>
+            <summary class="faq-question">
+              <span class="question-text">{faq.question}</span>
+              <span class="toggle-icon">+</span>
+            </summary>
+            <div class="faq-answer" set:html={answerHtml} />
+          </details>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--color-light);
+  }
+  
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--color-secondary);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+  
+  .section-subtitle {
+    text-align: center;
+    color: #6B7280;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+  }
+  
+  .faq-list {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .faq-item {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 
+      0 4px 12px rgba(0, 0, 0, 0.06),
+      0 0 0 1px rgba(107, 33, 168, 0.05);
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+  
+  .faq-item:hover {
+    box-shadow: 
+      0 8px 20px rgba(0, 0, 0, 0.1),
+      0 0 0 1px rgba(107, 33, 168, 0.1);
+  }
+  
+  .faq-item[open] {
+    box-shadow: 
+      0 12px 30px rgba(0, 0, 0, 0.12),
+      0 0 0 2px var(--color-secondary);
+  }
+  
+  .faq-question {
+    padding: 1.75rem 2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    list-style: none;
+    user-select: none;
+    transition: all 0.3s ease;
+  }
+  
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+  
+  .faq-question:hover {
+    background: rgba(107, 33, 168, 0.02);
+  }
+  
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    flex: 1;
+  }
+  
+  .toggle-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #581C87 100%);
+    color: white;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: 300;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+  
+  .faq-item[open] .toggle-icon {
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, var(--color-secondary) 0%, #B8941F 100%);
+    color: var(--color-dark);
+  }
+  
+  .faq-answer {
+    padding: 0 2rem 2rem 2rem;
+    color: #4B5563;
+    line-height: 1.8;
+    animation: slideDown 0.3s ease-out;
+  }
+  
+  .faq-answer :global(p) {
+    margin-bottom: 1rem;
+  }
+  
+  .faq-answer :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  
+  .faq-answer :global(strong) {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  
+  .faq-answer :global(ul) {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+  }
+  
+  .faq-answer :global(li) {
+    margin-bottom: 0.5rem;
+  }
+  
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .faq-question {
+      padding: 1.5rem;
+    }
+    
+    .faq-answer {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+    }
+    
+    .question-text {
+      font-size: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,131 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "General Settings"
+        name: "general"
+        file: "src/content/settings/general.json"
+        fields:
+          - { label: "Site Title", name: "siteTitle", widget: "string" }
+          - { label: "Site Description", name: "siteDescription", widget: "text" }
+          - { label: "Company Email", name: "companyEmail", widget: "string" }
+          - { label: "WhatsApp Number", name: "whatsappNumber", widget: "string" }
+          - { label: "WhatsApp Link", name: "whatsappLink", widget: "string" }
+          - label: "Brand Colors"
+            name: "brandColors"
+            widget: "object"
+            fields:
+              - { label: "Primary (Deep Purple)", name: "primary", widget: "string", default: "#6B21A8" }
+              - { label: "Secondary (Gold)", name: "secondary", widget: "string", default: "#D4AF37" }
+              - { label: "Accent (White)", name: "accent", widget: "string", default: "#FFFFFF" }
+          - label: "Social Media"
+            name: "socialMedia"
+            widget: "object"
+            fields:
+              - { label: "Facebook URL", name: "facebook", widget: "string", required: false }
+              - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+              - { label: "Twitter URL", name: "twitter", widget: "string", required: false }
+              - { label: "LinkedIn URL", name: "linkedin", widget: "string", required: false }
+
+      - label: "Hero Section"
+        name: "hero"
+        file: "src/content/settings/hero.json"
+        fields:
+          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Subheadline", name: "subheadline", widget: "text", required: false }
+          - { label: "CTA Button Text", name: "ctaText", widget: "string" }
+          - { label: "CTA Button Link", name: "ctaLink", widget: "string" }
+          - { label: "Background Image", name: "backgroundImage", widget: "image", required: false }
+
+      - label: "About Us"
+        name: "about"
+        file: "src/content/settings/about.json"
+        fields:
+          - { label: "Section Title", name: "title", widget: "string" }
+          - { label: "Story", name: "story", widget: "markdown" }
+          - { label: "Mission", name: "mission", widget: "text" }
+          - { label: "Values", name: "values", widget: "list", field: { label: "Value", name: "value", widget: "string" } }
+
+      - label: "Why Choose Us"
+        name: "whyChooseUs"
+        file: "src/content/settings/why-choose-us.json"
+        fields:
+          - { label: "Section Title", name: "title", widget: "string" }
+          - label: "Reasons"
+            name: "reasons"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Icon", name: "icon", widget: "string", hint: "Icon name or emoji" }
+
+      - label: "Contact"
+        name: "contact"
+        file: "src/content/settings/contact.json"
+        fields:
+          - { label: "Section Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Google Maps Embed URL", name: "mapEmbedUrl", widget: "string" }
+          - { label: "Address", name: "address", widget: "text" }
+          - { label: "Phone", name: "phone", widget: "string" }
+
+      - label: "Footer"
+        name: "footer"
+        file: "src/content/settings/footer.json"
+        fields:
+          - { label: "Copyright Text", name: "copyright", widget: "string" }
+          - label: "Footer Links"
+            name: "links"
+            widget: "list"
+            fields:
+              - { label: "Link Text", name: "text", widget: "string" }
+              - { label: "Link URL", name: "url", widget: "string" }
+
+  - name: "products"
+    label: "Products"
+    folder: "src/content/products"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Product Name", name: "title", widget: "string" }
+      - { label: "Product Image", name: "image", widget: "image" }
+      - { label: "Short Description", name: "description", widget: "text" }
+      - { label: "Full Description", name: "fullDescription", widget: "markdown", required: false }
+      - { label: "Price", name: "price", widget: "string", required: false }
+      - { label: "Features", name: "features", widget: "list", field: { label: "Feature", name: "feature", widget: "string" }, required: false }
+      - { label: "Published", name: "published", widget: "boolean", default: true }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Order", name: "order", widget: "number", default: 0 }
+
+  - name: "testimonials"
+    label: "Testimonials"
+    folder: "src/content/testimonials"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Customer Name", name: "name", widget: "string" }
+      - { label: "Role/Title", name: "role", widget: "string" }
+      - { label: "Quote", name: "quote", widget: "text" }
+      - { label: "Rating", name: "rating", widget: "number", min: 1, max: 5, default: 5 }
+      - { label: "Photo", name: "photo", widget: "image", required: false }
+      - { label: "Published", name: "published", widget: "boolean", default: true }
+      - { label: "Order", name: "order", widget: "number", default: 0 }
+
+  - name: "faqs"
+    label: "FAQs"
+    folder: "src/content/faqs"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Question", name: "question", widget: "string" }
+      - { label: "Answer", name: "answer", widget: "markdown" }
+      - { label: "Category", name: "category", widget: "string", required: false }
+      - { label: "Published", name: "published", widget: "boolean", default: true }
+      - { label: "Order", name: "order", widget: "number", default: 0 }

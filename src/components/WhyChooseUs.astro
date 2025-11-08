@@ -1,0 +1,159 @@
+---
+import type { WhyChooseUsSettings } from '../types/content';
+
+interface Props {
+  settings: WhyChooseUsSettings;
+}
+
+const { settings } = Astro.props;
+---
+
+<section id="why-choose-us" class="section why-choose-us">
+  <div class="container">
+    <h2 class="section-title">{settings.title}</h2>
+    
+    <div class="reasons-grid">
+      {settings.reasons.map((reason, index) => (
+        <div class="reason-card" style={`animation-delay: ${index * 0.1}s`}>
+          <div class="reason-icon">{reason.icon}</div>
+          <h3 class="reason-title">{reason.title}</h3>
+          <p class="reason-description">{reason.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-choose-us {
+    background: linear-gradient(135deg, rgba(107, 33, 168, 0.03) 0%, rgba(212, 175, 55, 0.03) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .why-choose-us::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(60px);
+  }
+  
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+    color: var(--color-primary);
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--color-secondary);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+  
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    position: relative;
+    z-index: 10;
+  }
+  
+  .reason-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.08),
+      0 0 0 1px rgba(107, 33, 168, 0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInUp 0.6s ease-out both;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .reason-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  
+  .reason-card:hover::before {
+    transform: scaleX(1);
+  }
+  
+  .reason-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 
+      0 25px 50px rgba(0, 0, 0, 0.15),
+      0 0 0 1px rgba(107, 33, 168, 0.1);
+  }
+  
+  .reason-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    transition: transform 0.4s ease;
+  }
+  
+  .reason-card:hover .reason-icon {
+    transform: scale(1.1) rotate(5deg);
+  }
+  
+  .reason-title {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  
+  .reason-description {
+    color: #4B5563;
+    line-height: 1.8;
+    font-size: 1rem;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .reasons-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .reason-card {
+      padding: 2rem;
+    }
+    
+    .reason-icon {
+      font-size: 3rem;
+    }
+  }
+</style>

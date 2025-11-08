@@ -1,0 +1,25 @@
+{
+  "title": "Why Choose Queens Care Laboratories",
+  "reasons": [
+    {
+      "title": "Doctor Recommended",
+      "description": "Our products are formulated with medical expertise and recommended by healthcare professionals across the country.",
+      "icon": "🩺"
+    },
+    {
+      "title": "Premium Quality",
+      "description": "We use only the finest ingredients sourced from trusted suppliers, ensuring the highest standards of quality and efficacy.",
+      "icon": "⭐"
+    },
+    {
+      "title": "Attractive Packaging",
+      "description": "Our products feature elegant, modern packaging that reflects the premium quality inside while being environmentally conscious.",
+      "icon": "📦"
+    },
+    {
+      "title": "Customer Satisfaction",
+      "description": "With thousands of satisfied customers, we maintain a 98% satisfaction rate and are committed to your wellness journey.",
+      "icon": "💚"
+    }
+  ]
+}

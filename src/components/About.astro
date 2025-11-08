@@ -1,0 +1,202 @@
+---
+import { marked } from 'marked';
+import type { AboutSettings } from '../types/content';
+
+interface Props {
+  settings: AboutSettings;
+}
+
+const { settings } = Astro.props;
+const storyHtml = marked(settings.story);
+---
+
+<section id="about" class="section about">
+  <div class="container">
+    <h2 class="section-title">{settings.title}</h2>
+    
+    <div class="about-grid">
+      <div class="about-story">
+        <div class="story-content" set:html={storyHtml} />
+      </div>
+      
+      <div class="about-sidebar">
+        <div class="mission-card">
+          <h3 class="card-title">Our Mission</h3>
+          <p class="card-text">{settings.mission}</p>
+        </div>
+        
+        <div class="values-card">
+          <h3 class="card-title">Our Values</h3>
+          <ul class="values-list">
+            {settings.values.map((value) => (
+              <li class="value-item">{value}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--color-light);
+  }
+  
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+    color: var(--color-primary);
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--color-secondary);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+  
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  
+  .about-story {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.08),
+      0 0 0 1px rgba(107, 33, 168, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .about-story:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+      0 20px 40px rgba(0, 0, 0, 0.12),
+      0 0 0 1px rgba(107, 33, 168, 0.1);
+  }
+  
+  .story-content :global(h2) {
+    color: var(--color-primary);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  
+  .story-content :global(h3) {
+    color: var(--color-dark);
+    font-size: 1.4rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .story-content :global(p) {
+    margin-bottom: 1rem;
+    color: #4B5563;
+    line-height: 1.8;
+  }
+  
+  .story-content :global(strong) {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  
+  .story-content :global(ul) {
+    list-style: none;
+    padding-left: 0;
+  }
+  
+  .story-content :global(li) {
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+  
+  .story-content :global(li::before) {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-secondary);
+    font-weight: bold;
+  }
+  
+  .about-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .mission-card,
+  .values-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.08),
+      0 0 0 1px rgba(107, 33, 168, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .mission-card:hover,
+  .values-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+      0 20px 40px rgba(0, 0, 0, 0.12),
+      0 0 0 1px rgba(107, 33, 168, 0.1);
+  }
+  
+  .card-title {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+  
+  .card-text {
+    color: #4B5563;
+    line-height: 1.8;
+  }
+  
+  .values-list {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .value-item {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, rgba(107, 33, 168, 0.05) 0%, rgba(212, 175, 55, 0.05) 100%);
+    border-left: 3px solid var(--color-secondary);
+    border-radius: 8px;
+    color: var(--color-dark);
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  .value-item:hover {
+    background: linear-gradient(135deg, rgba(107, 33, 168, 0.1) 0%, rgba(212, 175, 55, 0.1) 100%);
+    transform: translateX(5px);
+  }
+  
+  @media (max-width: 968px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .about-story,
+    .mission-card,
+    .values-card {
+      padding: 1.5rem;
+    }
+  }
+</style>
